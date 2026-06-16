@@ -1,0 +1,41 @@
+datasets:
+  - code: quality_dts_daily
+    name: DTS 日聚合质量数据
+    table: ads_quality_dts_daily
+    description: DTS 间隙面差按日、车型、工位、部位聚合。
+    allowed_roles: [viewer, engineer, admin]
+    time_column: date
+    columns: [date, plant, workshop, line, station, model, shift, part, oos_count, total_count]
+
+  - code: quality_glue_daily
+    name: 涂胶日聚合质量数据
+    table: ads_quality_glue_daily
+    description: 涂胶检测按日、车型、工位聚合。
+    allowed_roles: [viewer, engineer, admin]
+    time_column: date
+    columns: [date, plant, workshop, line, station, model, shift, break_count, total_count]
+
+  - code: production_daily
+    name: 产量日聚合数据
+    table: ads_production_daily
+    description: 产量按日、车型、产线、班次聚合。
+    allowed_roles: [viewer, engineer, admin]
+    time_column: date
+    columns: [date, plant, workshop, line, model, shift, output_count]
+
+  - code: production_takt_daily
+    name: 节拍日聚合数据
+    table: ads_production_takt_daily
+    description: 节拍达成按日、车型、产线、工位、班次聚合。
+    allowed_roles: [engineer, admin]
+    time_column: date
+    columns: [date, plant, workshop, line, station, model, shift, attained_count, total_count]
+
+  - code: energy_daily
+    name: 能源日聚合数据
+    table: ads_energy_daily
+    description: 能源按日、工厂、车间、产线、车型、班次聚合。
+    allowed_roles: [engineer, admin]
+    time_column: date
+    columns: [date, plant, workshop, line, model, shift, energy_kwh, output_count]
+

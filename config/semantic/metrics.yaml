@@ -1,0 +1,46 @@
+metrics:
+  - code: dts_oos_rate
+    name: DTS 超差率
+    domain: quality
+    description: DTS 间隙面差超出规格车辆或测点占比。
+    formula: "SUM(oos_count) / NULLIF(SUM(total_count), 0)"
+    default_dataset: quality_dts_daily
+    dimensions: [date, plant, workshop, line, station, model, shift, part]
+    synonyms: [dts, 间隙面差, 超差, dts异常]
+
+  - code: glue_break_rate
+    name: 涂胶断点率
+    domain: quality
+    description: 涂胶检测中断胶/断点数量占检测总数比例。
+    formula: "SUM(break_count) / NULLIF(SUM(total_count), 0)"
+    default_dataset: quality_glue_daily
+    dimensions: [date, plant, workshop, line, station, model, shift]
+    synonyms: [涂胶, 断胶, 断点, 胶线]
+
+  - code: throughput
+    name: 产量
+    domain: production
+    description: 指定时间窗口内的下线车辆数。
+    formula: "SUM(output_count)"
+    default_dataset: production_daily
+    dimensions: [date, plant, workshop, line, model, shift]
+    synonyms: [产量, 下线数, 生产数量]
+
+  - code: takt_attainment_rate
+    name: 节拍达成率
+    domain: production
+    description: 实际节拍满足目标节拍的车辆或工位占比。
+    formula: "SUM(attained_count) / NULLIF(SUM(total_count), 0)"
+    default_dataset: production_takt_daily
+    dimensions: [date, plant, workshop, line, station, model, shift]
+    synonyms: [节拍, takt, 达成率, 生产节奏]
+
+  - code: energy_per_vehicle
+    name: 单车能耗
+    domain: energy
+    description: 总能耗除以下线车辆数。
+    formula: "SUM(energy_kwh) / NULLIF(SUM(output_count), 0)"
+    default_dataset: energy_daily
+    dimensions: [date, plant, workshop, line, model, shift]
+    synonyms: [能源, 能耗, 单车电耗, kwh]
+

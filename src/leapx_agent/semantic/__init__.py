@@ -1,0 +1,2 @@
+"""Manufacturing semantic layer."""
+

@@ -1,0 +1,119 @@
+models:
+  router:
+    provider: local
+    model: rules-first
+    use_when:
+      - intent classification
+      - cheap deterministic routing
+    fallback: qwen-small-router
+
+  sql_generator:
+    provider: dgx-vllm
+    model: xiyansql-14b
+    use_when:
+      - text-to-sql
+      - sql rewrite after guard failure
+    fallback: template-sql
+
+  embedding:
+    provider: dgx-vllm
+    model: qwen3-embedding-8b
+    use_when:
+      - knowledge base retrieval
+      - metric dictionary retrieval
+      - historical issue retrieval
+    fallback: keyword-search
+
+  reranker:
+    provider: dgx-vllm
+    model: qwen3-reranker-or-compatible
+    use_when:
+      - rank retrieved SOP chunks
+      - rank historical issue cases
+      - rank semantic layer candidates
+    fallback: embedding-score
+
+  sql_verifier:
+    provider: local-or-dgx-vllm
+    model: sql-critic-small
+    use_when:
+      - verify generated SQL
+      - detect missing time filters
+      - detect wrong grain or slow-query risk
+    fallback: sqlglot-rules
+
+  analyst:
+    provider: dgx-vllm
+    model: qwen-chat-or-compatible
+    use_when:
+      - summarize query results
+      - explain manufacturing anomalies
+      - draft management reports
+    fallback: rule-summary
+
+  external_large_model:
+    provider: external-api
+    model: configured-by-env
+    use_when:
+      - local models fail repeatedly
+      - offline evaluation judge
+      - complex cross-domain reasoning
+      - generate candidate fixes for human review
+    fallback: disabled
+    data_policy:
+      - no raw VIN
+      - no personal data
+      - no supplier-sensitive details
+      - only sanitized schema, aggregate rows, error summaries, and candidate SQL
+
+tool_routes:
+  metric_query:
+    tools:
+      - semantic_match
+      - sql_generate
+      - sql_guard
+      - sql_execute
+    fallback:
+      - fallback_plan
+
+  sql_query:
+    tools:
+      - semantic_match
+      - sql_generate
+      - sql_guard
+    fallback:
+      - template_sql
+
+  diagnosis:
+    tools:
+      - semantic_match
+      - sql_generate
+      - sql_guard
+      - sql_execute
+      - knowledge_retrieve
+      - analyst_summary
+    fallback:
+      - narrower_time_window
+      - aggregate_table
+      - knowledge_only_answer
+
+  knowledge_advice:
+    tools:
+      - knowledge_retrieve
+      - rerank
+      - analyst_summary
+    fallback:
+      - semantic_match
+      - rule_advice
+
+  report:
+    tools:
+      - semantic_match
+      - sql_generate
+      - sql_guard
+      - sql_execute
+      - analyst_summary
+    fallback:
+      - cached_report
+      - report_template
+

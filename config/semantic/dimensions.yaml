@@ -1,0 +1,41 @@
+dimensions:
+  - code: date
+    name: 日期
+    description: 业务日期。
+    synonyms: [今天, 昨天, 最近, 本周, 本月]
+
+  - code: plant
+    name: 工厂
+    description: 整车制造工厂。
+    synonyms: [基地, 厂区]
+
+  - code: workshop
+    name: 车间
+    description: 生产车间，如焊装、涂装、总装。
+    synonyms: [焊装, 涂装, 总装]
+
+  - code: line
+    name: 产线
+    description: 生产线。
+    synonyms: [线体, 主线]
+
+  - code: station
+    name: 工位
+    description: 具体生产或检测工位。
+    synonyms: [岗位, 设备位]
+
+  - code: model
+    name: 车型
+    description: 车辆型号。
+    synonyms: [车系, 车型项目]
+
+  - code: shift
+    name: 班次
+    description: 白班、夜班或其他生产班次。
+    synonyms: [白班, 夜班, 早班, 晚班]
+
+  - code: part
+    name: 部位
+    description: DTS 或质量检测对象部位。
+    synonyms: [左前门, 右前门, 前盖, 后盖, 保险杠]
+

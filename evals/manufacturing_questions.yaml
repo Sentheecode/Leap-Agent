@@ -1,0 +1,21 @@
+cases:
+  - id: dts_yesterday
+    question: 昨天 DTS 超差率是多少？
+    expected_intent: metric_query
+    expected_metric: dts_oos_rate
+
+  - id: glue_break_reason
+    question: 最近 7 天涂胶断点为什么升高？
+    expected_intent: diagnosis
+    expected_metric: glue_break_rate
+
+  - id: takt_by_station
+    question: 本周哪些工位节拍达成率最低？
+    expected_intent: metric_query
+    expected_metric: takt_attainment_rate
+
+  - id: energy_per_vehicle
+    question: 这个月单车能耗趋势如何？
+    expected_intent: metric_query
+    expected_metric: energy_per_vehicle
+
